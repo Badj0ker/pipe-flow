@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Game rules (flow, payout, presets) live in pure functions in src/lib/pipes.ts with tests in src/test/pipes.test.ts; UI only animates their results. Why: maths will be swapped later without touching visuals.
+- Spin animation is a timeout-driven phase machine in src/routes/index.tsx; per-cell water timing uses CSS animation delays (dist × cellMs). Why: smooth even propagation without per-frame React renders.
